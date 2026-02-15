@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Balloon 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Prompt', sans-serif;
+    background: radial-gradient(circle at top, #ff9a9e, #ff6a88, #ff99ac);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+}
+
+/* ===== Section Base ===== */
+.section {
+    position: absolute;
+    text-align: center;
+}
+
+/* ===== หน้าแรก ===== */
+.card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 50px;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 18px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 20px 15px 0 15px;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: white;
+    color: #ff4d6d;
+    font-weight: 600;
+}
+
+#noBtn {
+    background: rgba(255,255,255,0.8);
+}
+
+/* ===== Letter Section ===== */
+#loveSection {
+    display: none;
+}
+
+.envelope {
+    width: 320px;
+    height: 220px;
+    background: #fff;
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    transition: 1s;
+    color: black;
+}
+
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 110px;
+    background: #ff6a88;
+    top: 0;
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    transform-origin: top;
+    transition: 1s;
+}
+
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 180px;
+    background: white;
+    top: 20px;
+    left: 5%;
+    padding: 18px;
+    border-radius: 10px;
+    overflow-y: auto;
+    font-size: 14px;
+    opacity: 0;
+    transition: 1s;
+}
+
+.envelope.open .flap { transform: rotateX(180deg); }
+.envelope.open .letter { opacity: 1; }
+
+/* ปุ่มไปต่อ */
+#nextBtn {
+    display: none;
+    margin-top: 25px;
+    background: white;
+    color: #ff4d6d;
+    font-weight: 600;
+    animation: pop 0.6s ease forwards;
+}
+
+@keyframes pop {
+    0% { transform: scale(0); }
+    80% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* ===== Hint Text ===== */
+@keyframes blink {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+.hint-text{
+    margin-bottom:20px;
+    font-size:18px;
+    font-weight:500;
+    animation: blink 1.5s infinite;
+}
+
+/* ===== Slider Section ===== */
+#sliderSection {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg,#ff6a88,#ff99ac);
+    overflow: hidden;
+}
+
+.slider {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide {
+    position: absolute;
+    width: 220px;
+    height: 300px;
+    border-radius: 20px;
+    background-size: cover;
+    background-position: center;
+    transition: 0.8s;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.slide.active {
+    transform: translateX(0) scale(1.1);
+    z-index: 3;
+}
+
+.slide.left {
+    transform: translateX(-260px) scale(0.9);
+    opacity: 0.6;
+}
+
+.slide.right {
+    transform: translateX(260px) scale(0.9);
+    opacity: 0.6;
+}
+
+/* 🔥 จัดกลางจริง */
+.slider-title {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+}
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px;
+    }
+
+    .card {
+        padding: 30px 20px;
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 12px 25px;
+    }
+
+    .envelope {
+        width: 260px;
+        height: 180px;
+    }
+
+    .letter {
+        height: 150px;
+        font-size: 13px;
+    }
+
+    .slide {
+        width: 160px;
+        height: 230px;
+    }
+
+    .slide.left {
+        transform: translateX(-180px) scale(0.85);
+    }
+
+    .slide.right {
+        transform: translateX(180px) scale(0.85);
+    }
+
+    .slider-title {
+        font-size: 22px;
+        top: 8%;
+    }
+
+    #finalBtn {
+        bottom: 20px;
+        font-size: 16px;
+        padding: 14px 25px;
+    }
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    .card {
+        padding: 40px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .slide {
+        width: 190px;
+        height: 260px;
+    }
+
+    .slide.left {
+        transform: translateX(-220px) scale(0.9);
+    }
+
+    .slide.right {
+        transform: translateX(220px) scale(0.9);
+    }
+
+    .slider-title {
+        font-size: 26px;
+        top: 10%;
+    }
+
+    #finalBtn {
+        font-size: 18px;
+        padding: 16px 30px;
+    }
+}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="i love for a thousand year.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card section" id="mainSection">
+    <h1>Will you be my valentine</h1>
+    <div>Napat Bovorndamrongsin (Balloon)? 🎈</div>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😢</button>
+</div>
+
+<div id="loveSection" class="section">
+    <div class="hint-text">💌 กดที่ซองจดหมายสิ</div>
+
+    <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="letter">
+            สวัสดีไอ้เตี้ยไอ้ขี้เเงคุณนายตื่นสาย 💕<br><br>
+            เค้าทำเว็บนี้มาเพื่อเตี้ยสุดที่รักของเค้าคนเดียวเลยนะ 
+            เค้าอยากจะขอบคุณเตี้ยมากที่เป็นคนเเรกที่ทำให้เค้ารู้จักคำว่ารัก 
+            รู้จักการเติบโตเเละเป็นอีกคนที่ทำให้เค้าได้พัฒนาตนเองขึ้นจากคนที่ไม่เคยเอาไหน<br><br>
+            เค้าขอบคุณที่รักมากกกกที่พาเค้ามาถึงจุดๆนี้ 
+            เเละเค้าขอให้เราได้อยู่ด้วยกันนานๆ 💖<br><br>
+            เค้ารักเตี้ยที่สุดดดน้าาา 
+            เตี้ยเป็นของขวัญอันนึงจากฟ้าาเลยยย ✨<br><br>
+            เค้ารักกกเธออออ 😘😘
+        </div>
+    </div>
+    <br>
+    <button id="nextBtn">ที่รักไปต่อกัน! 💖</button>
+</div>
+
+<div id="sliderSection">
+    <div class="slider-title">Our Memories Together 💕</div>
+    <div class="slider">
+        <div class="slide active" style="background-image:url('pic 1.jpg')"></div>
+        <div class="slide right" style="background-image:url('pic 2.jpg')"></div>
+        <div class="slide left" style="background-image:url('pic 3.jpg')"></div>
+        <div class="slide" style="background-image:url('pic 4.jpg')"></div>
+        <div class="slide" style="background-image:url('pic 5.jpg')"></div>
+        <div class="slide" style="background-image:url('pic 6.jpg')"></div>
+        <div class="slide" style="background-image:url('pic 7.jpg')"></div>
+        <div class="slide" style="background-image:url('pic 8.jpg')"></div>
+        <div class="slide" style="background-image:url('pic 9.jpg')"></div>
+        <div class="slide" style="background-image:url('pic 10.jpg')"></div>
+    </div>
+</div>
+
+<!-- 🎁 ปุ่มจบของขวัญ (แก้แค่ตำแหน่ง) -->
+<button id="finalBtn" style="
+display:none;
+position:fixed;
+bottom:40px;
+left:50%;
+transform:translateX(-50%);
+padding:18px 40px;
+font-size:20px;
+border:none;
+border-radius:50px;
+background:white;
+color:#ff4d6d;
+font-weight:600;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+animation: pop 0.6s ease forwards;
+z-index:1000;
+">
+มาปิดของขวัญชิ้นนี้ด้วยกัน 💝
+</button>
+
+<div id="finalSection" style="
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+background:black;
+z-index:999;
+">
+    <video id="finalVideo"
+        src="video.mp4"
+        autoplay
+        style="width:100%;height:100%;object-fit:cover;">
+    </video>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const mainSection = document.getElementById("mainSection");
+const loveSection = document.getElementById("loveSection");
+const sliderSection = document.getElementById("sliderSection");
+const envelope = document.getElementById("envelope");
+const nextBtn = document.getElementById("nextBtn");
+const bgMusic = document.getElementById("bgMusic");
+
+let moveCount = 0;
+let yesScale = 1;
+
+yesBtn.onclick = () => {
+    mainSection.style.display = "none";
+    loveSection.style.display = "block";
+    bgMusic.play();
+};
+
+noBtn.onclick = () => {
+    if (moveCount < 10) {
+        noBtn.style.transform =
+            `translate(${(Math.random()-0.5)*80}px, ${(Math.random()-0.5)*80}px)`;
+        yesScale += 0.15;
+        yesBtn.style.transform = `scale(${yesScale})`;
+        moveCount++;
+    } else {
+        noBtn.style.display = "none";
+    }
+};
+
+envelope.onclick = () => {
+    envelope.classList.toggle("open");
+    nextBtn.style.display = "inline-block";
+};
+
+nextBtn.onclick = () => {
+    loveSection.style.display = "none";
+    sliderSection.style.display = "block";
+    startSlider();
+};
+
+function startSlider(){
+    const slides = document.querySelectorAll(".slide");
+    let index = 0;
+    setInterval(()=>{
+        slides.forEach(s=>s.classList.remove("active","left","right"));
+        index = (index+1)%slides.length;
+        let leftIndex = (index-1+slides.length)%slides.length;
+        let rightIndex = (index+1)%slides.length;
+        slides[index].classList.add("active");
+        slides[leftIndex].classList.add("left");
+        slides[rightIndex].classList.add("right");
+    },2500);
+}
+
+const finalBtn = document.getElementById("finalBtn");
+const finalSection = document.getElementById("finalSection");
+const finalVideo = document.getElementById("finalVideo");
+
+setTimeout(()=>{
+    finalBtn.style.display = "block";
+}, 8000);
+ 
+finalBtn.onclick = ()=>{
+    finalBtn.style.display = "none"; 
+    bgMusic.pause();
+    bgMusic.currentTime = 0;
+    sliderSection.style.display = "none";
+    finalSection.style.display = "block";
+    finalVideo.play();
+};
+
+finalVideo.onended = ()=>{
+    document.body.innerHTML = "";
+    document.body.style.background = "black";
+};
+</script>
+
+</body>
+</html>
